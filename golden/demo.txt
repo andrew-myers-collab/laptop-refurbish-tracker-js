@@ -1,0 +1,51 @@
+Demo on a synthetic sample (today 2026-03-01).
+
+Report for 2026-03-01: 40 laptops
+Counts by state:
+  INTAKE       2
+  TRIAGE       4
+  WIPE_PENDING 6
+  WIPED        4
+  IMAGED       5
+  TESTED       4
+  READY        6
+  HANDED_OUT   8
+  RECYCLE      1
+No storage (drive removed): 2
+Open: 31, average days in process: 8.4
+Finished: 9, average days in process: 6.4
+Wipe records: 23 pass, 3 fail
+Test records: 18 pass, 0 fail
+
+Refused actions:
+$ wipe-record LT-0028 --tool OtherTool --version 1.0 --method overwrite --result pass --operator V-01 --verifier V-02
+LAP003 LT-0028: tool 'OtherTool' is not on the approved list
+$ wipe-record LT-0028 --tool ExampleWipeTool --version 1.2 --method overwrite --result pass --operator V-01 --verifier V-01
+LAP004 LT-0028: verifier must differ from operator
+
+Check list:
+ERROR LAP011 LT-0021: state IMAGED with no passing wipe record
+ERROR LAP011 LT-0022: state IMAGED with no passing wipe record
+ERROR LAP010 LT-0023: wipe record is dated after the image record
+WARN  LAP014 LT-0032: in WIPE_PENDING for 9 days
+WARN  LAP013 LT-0036: in state TRIAGE for 45 days
+ERROR LAP012 LT-0040: 3 failed wipe records
+4 ERROR, 2 WARN
+
+Show LT-0001:
+LT-0001  ModelB 15  serial SN-DEMO-0001  storage hdd
+  state HANDED_OUT  hold no  received 2026-02-14  updated 2026-02-21
+  wipe record 2026-02-17: ExampleWipeTool 1.2 overwrite -> pass; operator V-02, verifier V-08, report report-LT-0001.txt
+  image record 2026-02-18: ExampleImage 3.1 by V-02
+  test record 2026-02-19: pass {"battery": "ok", "keyboard": "ok"} by V-02
+  hand-out 2026-02-21: R-0001 by V-02
+  events:
+    2026-02-14 intake - -> INTAKE
+    2026-02-15 move INTAKE -> TRIAGE
+    2026-02-16 move TRIAGE -> WIPE_PENDING
+    2026-02-17 move WIPE_PENDING -> WIPED
+    2026-02-18 move WIPED -> IMAGED
+    2026-02-19 move IMAGED -> TESTED
+    2026-02-20 move TESTED -> READY
+    2026-02-21 move READY -> HANDED_OUT
+exit code 1

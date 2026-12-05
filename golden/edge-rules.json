@@ -1,0 +1,1140 @@
+{
+ "name": "edge-rules",
+ "today": "2026-03-01",
+ "setup": "empty",
+ "steps": [
+  {
+   "args": [
+    "init"
+   ],
+   "exit": 0,
+   "stdout": "created refurb.db\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "config-tools",
+    "tools.json"
+   ],
+   "exit": 0,
+   "stdout": "loaded 1 approved tool(s)\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "S1",
+    "--model",
+    "M",
+    "--storage",
+    "none",
+    "--donor-ref",
+    "D-1"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "S2",
+    "--model",
+    "M"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "S3",
+    "--model",
+    "M",
+    "--storage",
+    "emmc",
+    "--note",
+    "cracked case"
+   ],
+   "exit": 0,
+   "stdout": "LT-0003\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "WIPED"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP001 LT-0001: move INTAKE to WIPED is not allowed\n"
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "TRIAGE"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 INTAKE -> TRIAGE\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "WIPE_PENDING"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 TRIAGE -> WIPE_PENDING\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "WIPED"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP005 LT-0001: storage is none: give --note to move to WIPED\n"
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "WIPED",
+    "--note",
+    "drive removed"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 WIPE_PENDING -> WIPED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0001",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP005 LT-0001: storage is none: no wipe record; use move WIPED with --note\n"
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "TRIAGE"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 INTAKE -> TRIAGE\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "WIPE_PENDING"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 TRIAGE -> WIPE_PENDING\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "IMAGED"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP001 LT-0002: move WIPE_PENDING to IMAGED is not allowed\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "Nope",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0002: tool 'Nope' is not on the approved list\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "0.9",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0002: version 0.9 is below minimum 1.0\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 wipe recorded: pass\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "zero",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP002 LT-0002: wipe record needs state WIPE_PENDING, not WIPED\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP002 LT-0002: wipe record needs state WIPE_PENDING, not WIPED\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP002 LT-0002: wipe record needs state WIPE_PENDING, not WIPED\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "a b"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP020 LT-0002: verifier must be a short code without '@' or spaces\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "x@y",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP020 LT-0002: operator must be a short code without '@' or spaces\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "fail",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP002 LT-0002: wipe record needs state WIPE_PENDING, not WIPED\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "fail",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP002 LT-0002: wipe record needs state WIPE_PENDING, not WIPED\n"
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "exit": 0,
+   "stdout": "WARN  LAP015 LT-0002: passing wipe record has no report name\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "fail",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP002 LT-0002: wipe record needs state WIPE_PENDING, not WIPED\n"
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "exit": 0,
+   "stdout": "WARN  LAP015 LT-0002: passing wipe record has no report name\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0002",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "2.0.1",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP002 LT-0002: wipe record needs state WIPE_PENDING, not WIPED\n"
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "exit": 0,
+   "stdout": "WARN  LAP015 LT-0002: passing wipe record has no report name\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "image-record",
+    "LT-0002",
+    "--image",
+    "Img",
+    "--version",
+    "1",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 image recorded\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "TESTED"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP001 LT-0002: move WIPED to TESTED is not allowed\n"
+  },
+  {
+   "args": [
+    "test-record",
+    "LT-0002",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP007 LT-0002: test record needs state IMAGED, not WIPED\n"
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "IMAGED"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 WIPED -> IMAGED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "TESTED"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP007 LT-0002: no passing test record\n"
+  },
+  {
+   "args": [
+    "test-record",
+    "LT-0002",
+    "--result",
+    "fail",
+    "--operator",
+    "V-01",
+    "--item",
+    "fan=noisy"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 test recorded: fail\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "TESTED"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP007 LT-0002: no passing test record\n"
+  },
+  {
+   "args": [
+    "test-record",
+    "LT-0002",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--item",
+    "fan=ok"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 test recorded: pass\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "TESTED"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 IMAGED -> TESTED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "hold",
+    "LT-0002",
+    "on"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 hold on\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "READY"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP008 LT-0002: laptop is on hold\n"
+  },
+  {
+   "args": [
+    "hold",
+    "LT-0002",
+    "off"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 hold off\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "IMAGED"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 TESTED -> IMAGED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "TESTED"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 IMAGED -> TESTED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "READY"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 TESTED -> READY\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "hold",
+    "LT-0002",
+    "on"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 hold on\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "handout",
+    "LT-0002",
+    "--recipient-ref",
+    "R-1",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP009 LT-0002: laptop is on hold\n"
+  },
+  {
+   "args": [
+    "hold",
+    "LT-0002",
+    "off"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 hold off\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "handout",
+    "LT-0002",
+    "--recipient-ref",
+    "a@b",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP020 LT-0002: recipient ref must be a short code without '@' or spaces\n"
+  },
+  {
+   "args": [
+    "handout",
+    "LT-0002",
+    "--recipient-ref",
+    "",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP009 LT-0002: recipient ref is required\n"
+  },
+  {
+   "args": [
+    "handout",
+    "LT-0002",
+    "--recipient-ref",
+    "R-1",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 handed out to R-1\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "RECYCLE"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP001 LT-0002: move HANDED_OUT to RECYCLE is not allowed\n"
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "TRIAGE"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP001 LT-0002: move HANDED_OUT to TRIAGE is not allowed\n"
+  },
+  {
+   "args": [
+    "image-record",
+    "LT-0003",
+    "--image",
+    "Img",
+    "--version",
+    "1",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP006 LT-0003: image record needs a recorded wipe (state WIPED), not INTAKE\n"
+  },
+  {
+   "args": [
+    "test-record",
+    "LT-0003",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP007 LT-0003: test record needs state IMAGED, not INTAKE\n"
+  },
+  {
+   "args": [
+    "move",
+    "LT-0003",
+    "RECYCLE"
+   ],
+   "exit": 0,
+   "stdout": "LT-0003 INTAKE -> RECYCLE\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0003"
+   ],
+   "exit": 0,
+   "stdout": "LT-0003  M  serial S3  storage emmc\n  state RECYCLE  hold no  received 2026-03-01  updated 2026-03-01\n  events:\n    2026-03-01 intake - -> INTAKE cracked case\n    2026-03-01 move INTAKE -> RECYCLE\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0002"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002  M  serial S2  storage ssd\n  state HANDED_OUT  hold no  received 2026-03-01  updated 2026-03-01\n  wipe record 2026-03-01: ExampleWipeTool 1 overwrite -> pass; operator V-01, verifier V-02, report -\n  image record 2026-03-01: Img 1 by V-01\n  test record 2026-03-01: fail {\"fan\": \"noisy\"} by V-01\n  test record 2026-03-01: pass {\"fan\": \"ok\"} by V-01\n  hand-out 2026-03-01: R-1 by V-01\n  events:\n    2026-03-01 intake - -> INTAKE\n    2026-03-01 move INTAKE -> TRIAGE\n    2026-03-01 move TRIAGE -> WIPE_PENDING\n    2026-03-01 wipe-record WIPE_PENDING -> WIPED\n    2026-03-01 image-record WIPED -> WIPED Img\n    2026-03-01 move WIPED -> IMAGED\n    2026-03-01 test-record IMAGED -> IMAGED test fail\n    2026-03-01 test-record IMAGED -> IMAGED test pass\n    2026-03-01 move IMAGED -> TESTED\n    2026-03-01 hold-on TESTED -> TESTED\n    2026-03-01 hold-off TESTED -> TESTED\n    2026-03-01 move TESTED -> IMAGED\n    2026-03-01 move IMAGED -> TESTED\n    2026-03-01 move TESTED -> READY\n    2026-03-01 hold-on READY -> READY\n    2026-03-01 hold-off READY -> READY\n    2026-03-01 handout READY -> HANDED_OUT R-1\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0001"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001  M  serial S1  storage none\n  state WIPED  hold no  received 2026-03-01  updated 2026-03-01\n  events:\n    2026-03-01 intake - -> INTAKE\n    2026-03-01 move INTAKE -> TRIAGE\n    2026-03-01 move TRIAGE -> WIPE_PENDING\n    2026-03-01 move WIPE_PENDING -> WIPED drive removed\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "S4",
+    "--model",
+    "M",
+    "--donor-ref",
+    "bad ref"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP020 -: donor ref must be a short code without '@' or spaces\n"
+  },
+  {
+   "args": [
+    "report",
+    "--format",
+    "json"
+   ],
+   "exit": 0,
+   "stdout": "{\n  \"today\": \"2026-03-01\",\n  \"total\": 3,\n  \"by_state\": {\n    \"INTAKE\": 0,\n    \"TRIAGE\": 0,\n    \"WIPE_PENDING\": 0,\n    \"WIPED\": 1,\n    \"IMAGED\": 0,\n    \"TESTED\": 0,\n    \"READY\": 0,\n    \"HANDED_OUT\": 1,\n    \"RECYCLE\": 1\n  },\n  \"no_storage\": 1,\n  \"open\": {\n    \"count\": 1,\n    \"avg_days\": 0.0\n  },\n  \"finished\": {\n    \"count\": 2,\n    \"avg_days\": 0.0\n  },\n  \"wipe\": {\n    \"pass\": 1,\n    \"fail\": 0\n  },\n  \"test\": {\n    \"pass\": 1,\n    \"fail\": 1\n  }\n}\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "report"
+   ],
+   "exit": 0,
+   "stdout": "Report for 2026-03-01: 3 laptops\nCounts by state:\n  INTAKE       0\n  TRIAGE       0\n  WIPE_PENDING 0\n  WIPED        1\n  IMAGED       0\n  TESTED       0\n  READY        0\n  HANDED_OUT   1\n  RECYCLE      1\nNo storage (drive removed): 1\nOpen: 1, average days in process: 0.0\nFinished: 2, average days in process: 0.0\nWipe records: 1 pass, 0 fail\nTest records: 1 pass, 1 fail\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "exit": 0,
+   "stdout": "WARN  LAP015 LT-0002: passing wipe record has no report name\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "list"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001  WIPED        M  S1\nLT-0002  HANDED_OUT   M  S2\nLT-0003  RECYCLE      M  S3\n",
+   "stderr": ""
+  }
+ ],
+ "db": {
+  "laptop": [
+   {
+    "tag": "LT-0001",
+    "serial": "S1",
+    "model": "M",
+    "donor_ref": "D-1",
+    "storage": "none",
+    "state": "WIPED",
+    "received": "2026-03-01",
+    "updated": "2026-03-01",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0002",
+    "serial": "S2",
+    "model": "M",
+    "donor_ref": null,
+    "storage": "ssd",
+    "state": "HANDED_OUT",
+    "received": "2026-03-01",
+    "updated": "2026-03-01",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0003",
+    "serial": "S3",
+    "model": "M",
+    "donor_ref": null,
+    "storage": "emmc",
+    "state": "RECYCLE",
+    "received": "2026-03-01",
+    "updated": "2026-03-01",
+    "hold": 0
+   }
+  ],
+  "event": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 2,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 3,
+    "tag": "LT-0003",
+    "at": "2026-03-01",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": "cracked case"
+   },
+   {
+    "id": 4,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 5,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 6,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "",
+    "note": "drive removed"
+   },
+   {
+    "id": 7,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 8,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 9,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "wipe-record",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 10,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "image-record",
+    "from_state": "WIPED",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": "Img"
+   },
+   {
+    "id": 11,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 12,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "test-record",
+    "from_state": "IMAGED",
+    "to_state": "IMAGED",
+    "operator": "V-01",
+    "note": "test fail"
+   },
+   {
+    "id": 13,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "test-record",
+    "from_state": "IMAGED",
+    "to_state": "IMAGED",
+    "operator": "V-01",
+    "note": "test pass"
+   },
+   {
+    "id": 14,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 15,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "hold-on",
+    "from_state": "TESTED",
+    "to_state": "TESTED",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 16,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "hold-off",
+    "from_state": "TESTED",
+    "to_state": "TESTED",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 17,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "IMAGED",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 18,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 19,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 20,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "hold-on",
+    "from_state": "READY",
+    "to_state": "READY",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 21,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "hold-off",
+    "from_state": "READY",
+    "to_state": "READY",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 22,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "handout",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-01",
+    "note": "R-1"
+   },
+   {
+    "id": 23,
+    "tag": "LT-0003",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "RECYCLE",
+    "operator": "",
+    "note": ""
+   }
+  ],
+  "wipe": [
+   {
+    "id": 1,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "tool": "ExampleWipeTool",
+    "version": "1",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-01",
+    "verifier": "V-02",
+    "report_name": "",
+    "report_sha256": "",
+    "tool_note": ""
+   }
+  ],
+  "image": [
+   {
+    "id": 1,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "image": "Img",
+    "version": "1",
+    "operator": "V-01"
+   }
+  ],
+  "test": [
+   {
+    "id": 1,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "result": "fail",
+    "operator": "V-01",
+    "items_json": "{\"fan\": \"noisy\"}"
+   },
+   {
+    "id": 2,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "result": "pass",
+    "operator": "V-01",
+    "items_json": "{\"fan\": \"ok\"}"
+   }
+  ],
+  "handout": [
+   {
+    "id": 1,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "recipient_ref": "R-1",
+    "operator": "V-01"
+   }
+  ]
+ }
+}

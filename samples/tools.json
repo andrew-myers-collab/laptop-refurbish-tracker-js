@@ -1,0 +1,13 @@
+{
+  "tools": [
+    {
+      "name": "ExampleWipeTool",
+      "min_version": "1.0",
+      "methods": [
+        "overwrite",
+        "firmware-erase"
+      ]
+    }
+  ],
+  "two_person": true
+}

@@ -1,0 +1,469 @@
+{
+ "name": "clean-workflow",
+ "today": "2026-03-01",
+ "setup": "empty",
+ "steps": [
+  {
+   "args": [
+    "init"
+   ],
+   "exit": 0,
+   "stdout": "created refurb.db\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "config-tools",
+    "tools.json"
+   ],
+   "exit": 0,
+   "stdout": "loaded 1 approved tool(s)\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "SN-A",
+    "--model",
+    "ModelA 14",
+    "--donor-ref",
+    "D-0001"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "SN-B",
+    "--model",
+    "ModelB 15",
+    "--donor-ref",
+    "D-0002",
+    "--storage",
+    "hdd"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "TRIAGE"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 INTAKE -> TRIAGE\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "WIPE_PENDING"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 TRIAGE -> WIPE_PENDING\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0001",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02",
+    "--report-file",
+    "report.txt",
+    "--tool-note",
+    "external report kept"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 wipe recorded: pass\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "image-record",
+    "LT-0001",
+    "--image",
+    "ExampleImage",
+    "--version",
+    "3.1",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 image recorded\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "IMAGED"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 WIPED -> IMAGED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "test-record",
+    "LT-0001",
+    "--result",
+    "pass",
+    "--operator",
+    "V-03",
+    "--item",
+    "battery=ok",
+    "--item",
+    "keyboard=ok"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 test recorded: pass\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "TESTED"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 IMAGED -> TESTED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "READY"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 TESTED -> READY\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "handout",
+    "LT-0001",
+    "--recipient-ref",
+    "R-0001",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 handed out to R-0001\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "TRIAGE"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 INTAKE -> TRIAGE\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0002",
+    "WIPE_PENDING"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002 TRIAGE -> WIPE_PENDING\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "report"
+   ],
+   "exit": 0,
+   "stdout": "Report for 2026-03-01: 2 laptops\nCounts by state:\n  INTAKE       0\n  TRIAGE       0\n  WIPE_PENDING 1\n  WIPED        0\n  IMAGED       0\n  TESTED       0\n  READY        0\n  HANDED_OUT   1\n  RECYCLE      0\nNo storage (drive removed): 0\nOpen: 1, average days in process: 0.0\nFinished: 1, average days in process: 0.0\nWipe records: 1 pass, 0 fail\nTest records: 1 pass, 0 fail\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "report",
+    "--format",
+    "json"
+   ],
+   "exit": 0,
+   "stdout": "{\n  \"today\": \"2026-03-01\",\n  \"total\": 2,\n  \"by_state\": {\n    \"INTAKE\": 0,\n    \"TRIAGE\": 0,\n    \"WIPE_PENDING\": 1,\n    \"WIPED\": 0,\n    \"IMAGED\": 0,\n    \"TESTED\": 0,\n    \"READY\": 0,\n    \"HANDED_OUT\": 1,\n    \"RECYCLE\": 0\n  },\n  \"no_storage\": 0,\n  \"open\": {\n    \"count\": 1,\n    \"avg_days\": 0.0\n  },\n  \"finished\": {\n    \"count\": 1,\n    \"avg_days\": 0.0\n  },\n  \"wipe\": {\n    \"pass\": 1,\n    \"fail\": 0\n  },\n  \"test\": {\n    \"pass\": 1,\n    \"fail\": 0\n  }\n}\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "report",
+    "--format",
+    "csv"
+   ],
+   "exit": 0,
+   "stdout": "section,key,value\nstate,INTAKE,0\nstate,TRIAGE,0\nstate,WIPE_PENDING,1\nstate,WIPED,0\nstate,IMAGED,0\nstate,TESTED,0\nstate,READY,0\nstate,HANDED_OUT,1\nstate,RECYCLE,0\nstorage,no_storage,0\nopen,count,1\nopen,avg_days,0.0\nfinished,count,1\nfinished,avg_days,0.0\nwipe,pass,1\nwipe,fail,0\ntest,pass,1\ntest,fail,0\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "exit": 0,
+   "stdout": "no findings\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "list"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001  HANDED_OUT   ModelA 14  SN-A\nLT-0002  WIPE_PENDING ModelB 15  SN-B\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "list",
+    "--state",
+    "WIPE_PENDING"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002  WIPE_PENDING ModelB 15  SN-B\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0001"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001  ModelA 14  serial SN-A  storage ssd\n  state HANDED_OUT  hold no  received 2026-03-01  updated 2026-03-01\n  wipe record 2026-03-01: ExampleWipeTool 1.2 overwrite -> pass; operator V-01, verifier V-02, report report.txt\n  image record 2026-03-01: ExampleImage 3.1 by V-01\n  test record 2026-03-01: pass {\"battery\": \"ok\", \"keyboard\": \"ok\"} by V-03\n  hand-out 2026-03-01: R-0001 by V-01\n  events:\n    2026-03-01 intake - -> INTAKE\n    2026-03-01 move INTAKE -> TRIAGE\n    2026-03-01 move TRIAGE -> WIPE_PENDING\n    2026-03-01 wipe-record WIPE_PENDING -> WIPED external report kept\n    2026-03-01 image-record WIPED -> WIPED ExampleImage\n    2026-03-01 move WIPED -> IMAGED\n    2026-03-01 test-record IMAGED -> IMAGED test pass\n    2026-03-01 move IMAGED -> TESTED\n    2026-03-01 move TESTED -> READY\n    2026-03-01 handout READY -> HANDED_OUT R-0001\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0002"
+   ],
+   "exit": 0,
+   "stdout": "LT-0002  ModelB 15  serial SN-B  storage hdd\n  state WIPE_PENDING  hold no  received 2026-03-01  updated 2026-03-01\n  events:\n    2026-03-01 intake - -> INTAKE\n    2026-03-01 move INTAKE -> TRIAGE\n    2026-03-01 move TRIAGE -> WIPE_PENDING\n",
+   "stderr": ""
+  }
+ ],
+ "db": {
+  "laptop": [
+   {
+    "tag": "LT-0001",
+    "serial": "SN-A",
+    "model": "ModelA 14",
+    "donor_ref": "D-0001",
+    "storage": "ssd",
+    "state": "HANDED_OUT",
+    "received": "2026-03-01",
+    "updated": "2026-03-01",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0002",
+    "serial": "SN-B",
+    "model": "ModelB 15",
+    "donor_ref": "D-0002",
+    "storage": "hdd",
+    "state": "WIPE_PENDING",
+    "received": "2026-03-01",
+    "updated": "2026-03-01",
+    "hold": 0
+   }
+  ],
+  "event": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 2,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 3,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 4,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 5,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "wipe-record",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": "external report kept"
+   },
+   {
+    "id": 6,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "image-record",
+    "from_state": "WIPED",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": "ExampleImage"
+   },
+   {
+    "id": 7,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 8,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "test-record",
+    "from_state": "IMAGED",
+    "to_state": "IMAGED",
+    "operator": "V-03",
+    "note": "test pass"
+   },
+   {
+    "id": 9,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 10,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 11,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "handout",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-01",
+    "note": "R-0001"
+   },
+   {
+    "id": 12,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 13,
+    "tag": "LT-0002",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "",
+    "note": ""
+   }
+  ],
+  "wipe": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-01",
+    "verifier": "V-02",
+    "report_name": "report.txt",
+    "report_sha256": "4cb387b6ecc5c4d7c0656ee92ffedd990a33da9dfa189d262e6fedc725bd0a2b",
+    "tool_note": "external report kept"
+   }
+  ],
+  "image": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-01"
+   }
+  ],
+  "test": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "result": "pass",
+    "operator": "V-03",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   }
+  ],
+  "handout": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "recipient_ref": "R-0001",
+    "operator": "V-01"
+   }
+  ]
+ }
+}

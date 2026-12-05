@@ -1,0 +1,343 @@
+{
+ "name": "input-errors",
+ "today": "2026-03-01",
+ "setup": "empty-uninit",
+ "steps": [
+  {
+   "args": [
+    "init"
+   ],
+   "exit": 0,
+   "stdout": "created refurb.db\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "init"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: file exists: refurb.db\n"
+  },
+  {
+   "args": [
+    "list"
+   ],
+   "exit": 0,
+   "stdout": "",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-9999"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: LT-9999: laptop not found\n"
+  },
+  {
+   "args": [
+    "move",
+    "LT-9999",
+    "TRIAGE"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: LT-9999: laptop not found\n"
+  },
+  {
+   "args": [
+    "config-tools",
+    "missing.json"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: bad tool list: [Errno 2] No such file or directory: 'missing.json'\n"
+  },
+  {
+   "args": [
+    "config-tools",
+    "bad.json"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: bad tool list: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n"
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "S1",
+    "--model",
+    "M"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "BOGUS"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: unknown state: BOGUS\n"
+  },
+  {
+   "args": [
+    "list",
+    "--state",
+    "BOGUS"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: unknown state: BOGUS\n"
+  },
+  {
+   "args": [
+    "test-record",
+    "LT-0001",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--item",
+    "novalue"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: item must be name=value: novalue\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0001",
+    "--tool",
+    "T",
+    "--version",
+    "1",
+    "--method",
+    "m",
+    "--result",
+    "maybe",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: laptoptracker wipe-record [-h] --tool TOOL --version VERSION\n                                 --method METHOD --result {pass,fail}\n                                 --operator OPERATOR [--verifier VERIFIER]\n                                 [--report-file REPORT_FILE]\n                                 [--tool-note TOOL_NOTE]\n                                 tag\nlaptoptracker wipe-record: error: argument --result: invalid choice: 'maybe' (choose from pass, fail)\n"
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "S2"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: laptoptracker intake [-h] --serial SERIAL --model MODEL\n                            [--donor-ref DONOR_REF]\n                            [--storage {ssd,hdd,emmc,none}] [--note NOTE]\nlaptoptracker intake: error: the following arguments are required: --model\n"
+  },
+  {
+   "args": [
+    "intake",
+    "--serial",
+    "S2",
+    "--model",
+    "M",
+    "--storage",
+    "tape"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: laptoptracker intake [-h] --serial SERIAL --model MODEL\n                            [--donor-ref DONOR_REF]\n                            [--storage {ssd,hdd,emmc,none}] [--note NOTE]\nlaptoptracker intake: error: argument --storage: invalid choice: 'tape' (choose from ssd, hdd, emmc, none)\n"
+  },
+  {
+   "args": [
+    "bogus"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: laptoptracker [-h] [--db DB] [--today TODAY]\n                     {init,intake,move,hold,wipe-record,image-record,test-record,handout,show,list,report,check,config-tools,sample,demo} ...\nlaptoptracker: error: argument cmd: invalid choice: 'bogus' (choose from init, intake, move, hold, wipe-record, image-record, test-record, handout, show, list, report, check, config-tools, sample, demo)\n"
+  },
+  {
+   "args": [],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: laptoptracker [-h] [--db DB] [--today TODAY]\n                     {init,intake,move,hold,wipe-record,image-record,test-record,handout,show,list,report,check,config-tools,sample,demo} ...\nlaptoptracker: error: the following arguments are required: cmd\n"
+  },
+  {
+   "args": [
+    "report",
+    "--format",
+    "xml"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: laptoptracker report [-h] [--format {text,csv,json}]\nlaptoptracker report: error: argument --format: invalid choice: 'xml' (choose from text, csv, json)\n"
+  },
+  {
+   "args": [
+    "--today",
+    "not-a-date",
+    "report"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: Invalid isoformat string: 'not-a-date'\n"
+  },
+  {
+   "args": [
+    "--today",
+    "2026-02-30",
+    "report"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: day 30 must be in range 1..28 for month 2 in year 2026\n"
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "TRIAGE"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 INTAKE -> TRIAGE\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0001",
+    "WIPE_PENDING"
+   ],
+   "exit": 0,
+   "stdout": "LT-0001 TRIAGE -> WIPE_PENDING\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "config-tools",
+    "tools.json"
+   ],
+   "exit": 0,
+   "stdout": "loaded 1 approved tool(s)\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0001",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02",
+    "--report-file",
+    "nofile.txt"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "ERR: report file not found: nofile.txt\n"
+  },
+  {
+   "args": [
+    "config-tools",
+    "tools-empty.json"
+   ],
+   "exit": 0,
+   "stdout": "loaded 0 approved tool(s)\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0001",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0001: tool 'ExampleWipeTool' is not on the approved list\n"
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "exit": 0,
+   "stdout": "no findings\n",
+   "stderr": ""
+  }
+ ],
+ "db": {
+  "laptop": [
+   {
+    "tag": "LT-0001",
+    "serial": "S1",
+    "model": "M",
+    "donor_ref": null,
+    "storage": "ssd",
+    "state": "WIPE_PENDING",
+    "received": "2026-03-01",
+    "updated": "2026-03-01",
+    "hold": 0
+   }
+  ],
+  "event": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 2,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 3,
+    "tag": "LT-0001",
+    "at": "2026-03-01",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "",
+    "note": ""
+   }
+  ],
+  "wipe": [],
+  "image": [],
+  "test": [],
+  "handout": []
+ }
+}

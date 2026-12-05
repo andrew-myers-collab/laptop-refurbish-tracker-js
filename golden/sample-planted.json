@@ -1,0 +1,3483 @@
+{
+ "name": "sample-planted",
+ "today": "2026-03-01",
+ "setup": "sample",
+ "steps": [
+  {
+   "args": [
+    "report"
+   ],
+   "exit": 0,
+   "stdout": "Report for 2026-03-01: 40 laptops\nCounts by state:\n  INTAKE       2\n  TRIAGE       4\n  WIPE_PENDING 6\n  WIPED        4\n  IMAGED       5\n  TESTED       4\n  READY        6\n  HANDED_OUT   8\n  RECYCLE      1\nNo storage (drive removed): 2\nOpen: 31, average days in process: 8.4\nFinished: 9, average days in process: 6.4\nWipe records: 23 pass, 3 fail\nTest records: 18 pass, 0 fail\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "report",
+    "--format",
+    "json"
+   ],
+   "exit": 0,
+   "stdout": "{\n  \"today\": \"2026-03-01\",\n  \"total\": 40,\n  \"by_state\": {\n    \"INTAKE\": 2,\n    \"TRIAGE\": 4,\n    \"WIPE_PENDING\": 6,\n    \"WIPED\": 4,\n    \"IMAGED\": 5,\n    \"TESTED\": 4,\n    \"READY\": 6,\n    \"HANDED_OUT\": 8,\n    \"RECYCLE\": 1\n  },\n  \"no_storage\": 2,\n  \"open\": {\n    \"count\": 31,\n    \"avg_days\": 8.4\n  },\n  \"finished\": {\n    \"count\": 9,\n    \"avg_days\": 6.4\n  },\n  \"wipe\": {\n    \"pass\": 23,\n    \"fail\": 3\n  },\n  \"test\": {\n    \"pass\": 18,\n    \"fail\": 0\n  }\n}\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "report",
+    "--format",
+    "csv"
+   ],
+   "exit": 0,
+   "stdout": "section,key,value\nstate,INTAKE,2\nstate,TRIAGE,4\nstate,WIPE_PENDING,6\nstate,WIPED,4\nstate,IMAGED,5\nstate,TESTED,4\nstate,READY,6\nstate,HANDED_OUT,8\nstate,RECYCLE,1\nstorage,no_storage,2\nopen,count,31\nopen,avg_days,8.4\nfinished,count,9\nfinished,avg_days,6.4\nwipe,pass,23\nwipe,fail,3\ntest,pass,18\ntest,fail,0\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "exit": 1,
+   "stdout": "ERROR LAP011 LT-0021: state IMAGED with no passing wipe record\nERROR LAP011 LT-0022: state IMAGED with no passing wipe record\nERROR LAP010 LT-0023: wipe record is dated after the image record\nWARN  LAP014 LT-0032: in WIPE_PENDING for 9 days\nWARN  LAP013 LT-0036: in state TRIAGE for 45 days\nERROR LAP012 LT-0040: 3 failed wipe records\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "list",
+    "--state",
+    "WIPE_PENDING"
+   ],
+   "exit": 0,
+   "stdout": "LT-0028  WIPE_PENDING ModelA 14  SN-DEMO-0028\nLT-0029  WIPE_PENDING ModelB 15  SN-DEMO-0029\nLT-0030  WIPE_PENDING ModelA 14  SN-DEMO-0030\nLT-0031  WIPE_PENDING ModelB 15  SN-DEMO-0031\nLT-0032  WIPE_PENDING ModelA 14  SN-DEMO-0032\nLT-0040  WIPE_PENDING ModelA 14  SN-DEMO-0040\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "list",
+    "--state",
+    "RECYCLE"
+   ],
+   "exit": 0,
+   "stdout": "LT-0039  RECYCLE      ModelB 15  SN-DEMO-0039\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0021"
+   ],
+   "exit": 0,
+   "stdout": "LT-0021  ModelB 15  serial SN-DEMO-0021  storage ssd\n  state IMAGED  hold no  received 2026-02-18  updated 2026-02-22\n  image record 2026-02-22: ExampleImage 3.1 by V-02\n  events:\n    2026-02-18 intake - -> INTAKE\n    2026-02-19 move INTAKE -> TRIAGE\n    2026-02-20 move TRIAGE -> WIPE_PENDING\n    2026-02-21 move WIPE_PENDING -> WIPED\n    2026-02-22 move WIPED -> IMAGED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0023"
+   ],
+   "exit": 0,
+   "stdout": "LT-0023  ModelB 15  serial SN-DEMO-0023  storage emmc\n  state IMAGED  hold no  received 2026-02-20  updated 2026-02-24\n  wipe record 2026-02-26: ExampleWipeTool 1.2 overwrite -> pass; operator V-04, verifier V-10, report report-LT-0023.txt\n  image record 2026-02-24: ExampleImage 3.1 by V-04\n  events:\n    2026-02-20 intake - -> INTAKE\n    2026-02-21 move INTAKE -> TRIAGE\n    2026-02-22 move TRIAGE -> WIPE_PENDING\n    2026-02-23 move WIPE_PENDING -> WIPED\n    2026-02-24 move WIPED -> IMAGED\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0040"
+   ],
+   "exit": 0,
+   "stdout": "LT-0040  ModelA 14  serial SN-DEMO-0040  storage hdd\n  state WIPE_PENDING  hold no  received 2026-02-25  updated 2026-02-27\n  wipe record 2026-02-25: ExampleWipeTool 1.2 overwrite -> fail; operator V-01, verifier V-07, report -\n  wipe record 2026-02-26: ExampleWipeTool 1.2 overwrite -> fail; operator V-01, verifier V-07, report -\n  wipe record 2026-02-27: ExampleWipeTool 1.2 overwrite -> fail; operator V-01, verifier V-07, report -\n  events:\n    2026-02-25 intake - -> INTAKE\n    2026-02-26 move INTAKE -> TRIAGE\n    2026-02-27 move TRIAGE -> WIPE_PENDING\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "show",
+    "LT-0013"
+   ],
+   "exit": 0,
+   "stdout": "LT-0013  ModelB 15  serial SN-DEMO-0013  storage none\n  state READY  hold no  received 2026-02-22  updated 2026-02-28\n  image record 2026-02-26: ExampleImage 3.1 by V-04\n  test record 2026-02-27: pass {\"battery\": \"ok\", \"keyboard\": \"ok\"} by V-04\n  events:\n    2026-02-22 intake - -> INTAKE\n    2026-02-23 move INTAKE -> TRIAGE\n    2026-02-24 move TRIAGE -> WIPE_PENDING\n    2026-02-25 move WIPE_PENDING -> WIPED drive removed\n    2026-02-26 move WIPED -> IMAGED\n    2026-02-27 move IMAGED -> TESTED\n    2026-02-28 move TESTED -> READY\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0028",
+    "--tool",
+    "OtherTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0028: tool 'OtherTool' is not on the approved list\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0028",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0028: tool 'ExampleWipeTool' is not on the approved list\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0028",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "0.9",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0028: tool 'ExampleWipeTool' is not on the approved list\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0028",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "zero",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0028: tool 'ExampleWipeTool' is not on the approved list\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0028",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "pass",
+    "--operator",
+    "V-01"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0028: tool 'ExampleWipeTool' is not on the approved list\n"
+  },
+  {
+   "args": [
+    "wipe-record",
+    "LT-0028",
+    "--tool",
+    "ExampleWipeTool",
+    "--version",
+    "1.2",
+    "--method",
+    "overwrite",
+    "--result",
+    "fail",
+    "--operator",
+    "V-01",
+    "--verifier",
+    "V-02"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP003 LT-0028: tool 'ExampleWipeTool' is not on the approved list\n"
+  },
+  {
+   "args": [
+    "hold",
+    "LT-0012",
+    "off"
+   ],
+   "exit": 0,
+   "stdout": "LT-0012 hold off\n",
+   "stderr": ""
+  },
+  {
+   "args": [
+    "move",
+    "LT-0012",
+    "READY"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "LAP001 LT-0012: move READY to READY is not allowed\n"
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "exit": 1,
+   "stdout": "ERROR LAP011 LT-0021: state IMAGED with no passing wipe record\nERROR LAP011 LT-0022: state IMAGED with no passing wipe record\nERROR LAP010 LT-0023: wipe record is dated after the image record\nWARN  LAP014 LT-0032: in WIPE_PENDING for 9 days\nWARN  LAP013 LT-0036: in state TRIAGE for 45 days\nERROR LAP012 LT-0040: 3 failed wipe records\n",
+   "stderr": ""
+  }
+ ],
+ "db": {
+  "laptop": [
+   {
+    "tag": "LT-0001",
+    "serial": "SN-DEMO-0001",
+    "model": "ModelB 15",
+    "donor_ref": "D-0001",
+    "storage": "hdd",
+    "state": "HANDED_OUT",
+    "received": "2026-02-14",
+    "updated": "2026-02-21",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0002",
+    "serial": "SN-DEMO-0002",
+    "model": "ModelA 14",
+    "donor_ref": "D-0002",
+    "storage": "emmc",
+    "state": "HANDED_OUT",
+    "received": "2026-02-15",
+    "updated": "2026-02-22",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0003",
+    "serial": "SN-DEMO-0003",
+    "model": "ModelB 15",
+    "donor_ref": "D-0003",
+    "storage": "ssd",
+    "state": "HANDED_OUT",
+    "received": "2026-02-16",
+    "updated": "2026-02-23",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0004",
+    "serial": "SN-DEMO-0004",
+    "model": "ModelA 14",
+    "donor_ref": "D-0004",
+    "storage": "hdd",
+    "state": "HANDED_OUT",
+    "received": "2026-02-17",
+    "updated": "2026-02-24",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0005",
+    "serial": "SN-DEMO-0005",
+    "model": "ModelB 15",
+    "donor_ref": "D-0005",
+    "storage": "emmc",
+    "state": "HANDED_OUT",
+    "received": "2026-02-18",
+    "updated": "2026-02-25",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0006",
+    "serial": "SN-DEMO-0006",
+    "model": "ModelA 14",
+    "donor_ref": "D-0006",
+    "storage": "ssd",
+    "state": "HANDED_OUT",
+    "received": "2026-02-19",
+    "updated": "2026-02-26",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0007",
+    "serial": "SN-DEMO-0007",
+    "model": "ModelB 15",
+    "donor_ref": "D-0007",
+    "storage": "hdd",
+    "state": "HANDED_OUT",
+    "received": "2026-02-20",
+    "updated": "2026-02-27",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0008",
+    "serial": "SN-DEMO-0008",
+    "model": "ModelA 14",
+    "donor_ref": "D-0008",
+    "storage": "emmc",
+    "state": "HANDED_OUT",
+    "received": "2026-02-13",
+    "updated": "2026-02-20",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0009",
+    "serial": "SN-DEMO-0009",
+    "model": "ModelB 15",
+    "donor_ref": "D-0009",
+    "storage": "ssd",
+    "state": "READY",
+    "received": "2026-02-18",
+    "updated": "2026-02-24",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0010",
+    "serial": "SN-DEMO-0010",
+    "model": "ModelA 14",
+    "donor_ref": "D-0010",
+    "storage": "hdd",
+    "state": "READY",
+    "received": "2026-02-19",
+    "updated": "2026-02-25",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0011",
+    "serial": "SN-DEMO-0011",
+    "model": "ModelB 15",
+    "donor_ref": "D-0011",
+    "storage": "emmc",
+    "state": "READY",
+    "received": "2026-02-20",
+    "updated": "2026-02-26",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0012",
+    "serial": "SN-DEMO-0012",
+    "model": "ModelA 14",
+    "donor_ref": "D-0012",
+    "storage": "ssd",
+    "state": "READY",
+    "received": "2026-02-21",
+    "updated": "2026-02-27",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0013",
+    "serial": "SN-DEMO-0013",
+    "model": "ModelB 15",
+    "donor_ref": "D-0013",
+    "storage": "none",
+    "state": "READY",
+    "received": "2026-02-22",
+    "updated": "2026-02-28",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0014",
+    "serial": "SN-DEMO-0014",
+    "model": "ModelA 14",
+    "donor_ref": "D-0014",
+    "storage": "emmc",
+    "state": "READY",
+    "received": "2026-02-16",
+    "updated": "2026-02-22",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0015",
+    "serial": "SN-DEMO-0015",
+    "model": "ModelB 15",
+    "donor_ref": "D-0015",
+    "storage": "ssd",
+    "state": "TESTED",
+    "received": "2026-02-18",
+    "updated": "2026-02-23",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0016",
+    "serial": "SN-DEMO-0016",
+    "model": "ModelA 14",
+    "donor_ref": "D-0016",
+    "storage": "hdd",
+    "state": "TESTED",
+    "received": "2026-02-19",
+    "updated": "2026-02-24",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0017",
+    "serial": "SN-DEMO-0017",
+    "model": "ModelB 15",
+    "donor_ref": "D-0017",
+    "storage": "emmc",
+    "state": "TESTED",
+    "received": "2026-02-20",
+    "updated": "2026-02-25",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0018",
+    "serial": "SN-DEMO-0018",
+    "model": "ModelA 14",
+    "donor_ref": "D-0018",
+    "storage": "ssd",
+    "state": "TESTED",
+    "received": "2026-02-21",
+    "updated": "2026-02-26",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0019",
+    "serial": "SN-DEMO-0019",
+    "model": "ModelB 15",
+    "donor_ref": "D-0019",
+    "storage": "hdd",
+    "state": "IMAGED",
+    "received": "2026-02-23",
+    "updated": "2026-02-27",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0020",
+    "serial": "SN-DEMO-0020",
+    "model": "ModelA 14",
+    "donor_ref": "D-0020",
+    "storage": "emmc",
+    "state": "IMAGED",
+    "received": "2026-02-24",
+    "updated": "2026-02-28",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0021",
+    "serial": "SN-DEMO-0021",
+    "model": "ModelB 15",
+    "donor_ref": "D-0021",
+    "storage": "ssd",
+    "state": "IMAGED",
+    "received": "2026-02-18",
+    "updated": "2026-02-22",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0022",
+    "serial": "SN-DEMO-0022",
+    "model": "ModelA 14",
+    "donor_ref": "D-0022",
+    "storage": "hdd",
+    "state": "IMAGED",
+    "received": "2026-02-19",
+    "updated": "2026-02-23",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0023",
+    "serial": "SN-DEMO-0023",
+    "model": "ModelB 15",
+    "donor_ref": "D-0023",
+    "storage": "emmc",
+    "state": "IMAGED",
+    "received": "2026-02-20",
+    "updated": "2026-02-24",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0024",
+    "serial": "SN-DEMO-0024",
+    "model": "ModelA 14",
+    "donor_ref": "D-0024",
+    "storage": "ssd",
+    "state": "WIPED",
+    "received": "2026-02-22",
+    "updated": "2026-02-25",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0025",
+    "serial": "SN-DEMO-0025",
+    "model": "ModelB 15",
+    "donor_ref": "D-0025",
+    "storage": "hdd",
+    "state": "WIPED",
+    "received": "2026-02-23",
+    "updated": "2026-02-26",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0026",
+    "serial": "SN-DEMO-0026",
+    "model": "ModelA 14",
+    "donor_ref": "D-0026",
+    "storage": "none",
+    "state": "WIPED",
+    "received": "2026-02-24",
+    "updated": "2026-02-27",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0027",
+    "serial": "SN-DEMO-0027",
+    "model": "ModelB 15",
+    "donor_ref": "D-0027",
+    "storage": "ssd",
+    "state": "WIPED",
+    "received": "2026-02-25",
+    "updated": "2026-02-28",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0028",
+    "serial": "SN-DEMO-0028",
+    "model": "ModelA 14",
+    "donor_ref": "D-0028",
+    "storage": "hdd",
+    "state": "WIPE_PENDING",
+    "received": "2026-02-23",
+    "updated": "2026-02-25",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0029",
+    "serial": "SN-DEMO-0029",
+    "model": "ModelB 15",
+    "donor_ref": "D-0029",
+    "storage": "emmc",
+    "state": "WIPE_PENDING",
+    "received": "2026-02-24",
+    "updated": "2026-02-26",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0030",
+    "serial": "SN-DEMO-0030",
+    "model": "ModelA 14",
+    "donor_ref": "D-0030",
+    "storage": "ssd",
+    "state": "WIPE_PENDING",
+    "received": "2026-02-25",
+    "updated": "2026-02-27",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0031",
+    "serial": "SN-DEMO-0031",
+    "model": "ModelB 15",
+    "donor_ref": "D-0031",
+    "storage": "hdd",
+    "state": "WIPE_PENDING",
+    "received": "2026-02-26",
+    "updated": "2026-02-28",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0032",
+    "serial": "SN-DEMO-0032",
+    "model": "ModelA 14",
+    "donor_ref": "D-0032",
+    "storage": "emmc",
+    "state": "WIPE_PENDING",
+    "received": "2026-02-18",
+    "updated": "2026-02-20",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0033",
+    "serial": "SN-DEMO-0033",
+    "model": "ModelB 15",
+    "donor_ref": "D-0033",
+    "storage": "ssd",
+    "state": "TRIAGE",
+    "received": "2026-02-26",
+    "updated": "2026-02-27",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0034",
+    "serial": "SN-DEMO-0034",
+    "model": "ModelA 14",
+    "donor_ref": "D-0034",
+    "storage": "hdd",
+    "state": "TRIAGE",
+    "received": "2026-02-27",
+    "updated": "2026-02-28",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0035",
+    "serial": "SN-DEMO-0035",
+    "model": "ModelB 15",
+    "donor_ref": "D-0035",
+    "storage": "emmc",
+    "state": "TRIAGE",
+    "received": "2026-02-21",
+    "updated": "2026-02-22",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0036",
+    "serial": "SN-DEMO-0036",
+    "model": "ModelA 14",
+    "donor_ref": "D-0036",
+    "storage": "ssd",
+    "state": "TRIAGE",
+    "received": "2026-01-14",
+    "updated": "2026-01-15",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0037",
+    "serial": "SN-DEMO-0037",
+    "model": "ModelB 15",
+    "donor_ref": "D-0037",
+    "storage": "hdd",
+    "state": "INTAKE",
+    "received": "2026-02-24",
+    "updated": "2026-02-24",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0038",
+    "serial": "SN-DEMO-0038",
+    "model": "ModelA 14",
+    "donor_ref": "D-0038",
+    "storage": "emmc",
+    "state": "INTAKE",
+    "received": "2026-02-25",
+    "updated": "2026-02-25",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0039",
+    "serial": "SN-DEMO-0039",
+    "model": "ModelB 15",
+    "donor_ref": "D-0039",
+    "storage": "ssd",
+    "state": "RECYCLE",
+    "received": "2026-02-24",
+    "updated": "2026-02-26",
+    "hold": 0
+   },
+   {
+    "tag": "LT-0040",
+    "serial": "SN-DEMO-0040",
+    "model": "ModelA 14",
+    "donor_ref": "D-0040",
+    "storage": "hdd",
+    "state": "WIPE_PENDING",
+    "received": "2026-02-25",
+    "updated": "2026-02-27",
+    "hold": 0
+   }
+  ],
+  "event": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-02-14",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 2,
+    "tag": "LT-0001",
+    "at": "2026-02-15",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 3,
+    "tag": "LT-0001",
+    "at": "2026-02-16",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 4,
+    "tag": "LT-0001",
+    "at": "2026-02-17",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 5,
+    "tag": "LT-0001",
+    "at": "2026-02-18",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 6,
+    "tag": "LT-0001",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 7,
+    "tag": "LT-0001",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 8,
+    "tag": "LT-0001",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 9,
+    "tag": "LT-0002",
+    "at": "2026-02-15",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 10,
+    "tag": "LT-0002",
+    "at": "2026-02-16",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 11,
+    "tag": "LT-0002",
+    "at": "2026-02-17",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 12,
+    "tag": "LT-0002",
+    "at": "2026-02-18",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 13,
+    "tag": "LT-0002",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 14,
+    "tag": "LT-0002",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 15,
+    "tag": "LT-0002",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 16,
+    "tag": "LT-0002",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 17,
+    "tag": "LT-0003",
+    "at": "2026-02-16",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 18,
+    "tag": "LT-0003",
+    "at": "2026-02-17",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 19,
+    "tag": "LT-0003",
+    "at": "2026-02-18",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 20,
+    "tag": "LT-0003",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 21,
+    "tag": "LT-0003",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 22,
+    "tag": "LT-0003",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 23,
+    "tag": "LT-0003",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 24,
+    "tag": "LT-0003",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 25,
+    "tag": "LT-0004",
+    "at": "2026-02-17",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 26,
+    "tag": "LT-0004",
+    "at": "2026-02-18",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 27,
+    "tag": "LT-0004",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 28,
+    "tag": "LT-0004",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 29,
+    "tag": "LT-0004",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 30,
+    "tag": "LT-0004",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 31,
+    "tag": "LT-0004",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 32,
+    "tag": "LT-0004",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 33,
+    "tag": "LT-0005",
+    "at": "2026-02-18",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 34,
+    "tag": "LT-0005",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 35,
+    "tag": "LT-0005",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 36,
+    "tag": "LT-0005",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 37,
+    "tag": "LT-0005",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 38,
+    "tag": "LT-0005",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 39,
+    "tag": "LT-0005",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 40,
+    "tag": "LT-0005",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 41,
+    "tag": "LT-0006",
+    "at": "2026-02-19",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 42,
+    "tag": "LT-0006",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 43,
+    "tag": "LT-0006",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 44,
+    "tag": "LT-0006",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 45,
+    "tag": "LT-0006",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 46,
+    "tag": "LT-0006",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 47,
+    "tag": "LT-0006",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 48,
+    "tag": "LT-0006",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 49,
+    "tag": "LT-0007",
+    "at": "2026-02-20",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 50,
+    "tag": "LT-0007",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 51,
+    "tag": "LT-0007",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 52,
+    "tag": "LT-0007",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 53,
+    "tag": "LT-0007",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 54,
+    "tag": "LT-0007",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 55,
+    "tag": "LT-0007",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 56,
+    "tag": "LT-0007",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 57,
+    "tag": "LT-0008",
+    "at": "2026-02-13",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 58,
+    "tag": "LT-0008",
+    "at": "2026-02-14",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 59,
+    "tag": "LT-0008",
+    "at": "2026-02-15",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 60,
+    "tag": "LT-0008",
+    "at": "2026-02-16",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 61,
+    "tag": "LT-0008",
+    "at": "2026-02-17",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 62,
+    "tag": "LT-0008",
+    "at": "2026-02-18",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 63,
+    "tag": "LT-0008",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 64,
+    "tag": "LT-0008",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "READY",
+    "to_state": "HANDED_OUT",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 65,
+    "tag": "LT-0009",
+    "at": "2026-02-18",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 66,
+    "tag": "LT-0009",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 67,
+    "tag": "LT-0009",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 68,
+    "tag": "LT-0009",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 69,
+    "tag": "LT-0009",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 70,
+    "tag": "LT-0009",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 71,
+    "tag": "LT-0009",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 72,
+    "tag": "LT-0010",
+    "at": "2026-02-19",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 73,
+    "tag": "LT-0010",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 74,
+    "tag": "LT-0010",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 75,
+    "tag": "LT-0010",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 76,
+    "tag": "LT-0010",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 77,
+    "tag": "LT-0010",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 78,
+    "tag": "LT-0010",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 79,
+    "tag": "LT-0011",
+    "at": "2026-02-20",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 80,
+    "tag": "LT-0011",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 81,
+    "tag": "LT-0011",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 82,
+    "tag": "LT-0011",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 83,
+    "tag": "LT-0011",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 84,
+    "tag": "LT-0011",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 85,
+    "tag": "LT-0011",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 86,
+    "tag": "LT-0012",
+    "at": "2026-02-21",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 87,
+    "tag": "LT-0012",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 88,
+    "tag": "LT-0012",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 89,
+    "tag": "LT-0012",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 90,
+    "tag": "LT-0012",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 91,
+    "tag": "LT-0012",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 92,
+    "tag": "LT-0012",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 93,
+    "tag": "LT-0013",
+    "at": "2026-02-22",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 94,
+    "tag": "LT-0013",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 95,
+    "tag": "LT-0013",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 96,
+    "tag": "LT-0013",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-04",
+    "note": "drive removed"
+   },
+   {
+    "id": 97,
+    "tag": "LT-0013",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 98,
+    "tag": "LT-0013",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 99,
+    "tag": "LT-0013",
+    "at": "2026-02-28",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 100,
+    "tag": "LT-0014",
+    "at": "2026-02-16",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 101,
+    "tag": "LT-0014",
+    "at": "2026-02-17",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 102,
+    "tag": "LT-0014",
+    "at": "2026-02-18",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 103,
+    "tag": "LT-0014",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 104,
+    "tag": "LT-0014",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 105,
+    "tag": "LT-0014",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 106,
+    "tag": "LT-0014",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "TESTED",
+    "to_state": "READY",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 107,
+    "tag": "LT-0015",
+    "at": "2026-02-18",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 108,
+    "tag": "LT-0015",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 109,
+    "tag": "LT-0015",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 110,
+    "tag": "LT-0015",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 111,
+    "tag": "LT-0015",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 112,
+    "tag": "LT-0015",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 113,
+    "tag": "LT-0016",
+    "at": "2026-02-19",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 114,
+    "tag": "LT-0016",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 115,
+    "tag": "LT-0016",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 116,
+    "tag": "LT-0016",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 117,
+    "tag": "LT-0016",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 118,
+    "tag": "LT-0016",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 119,
+    "tag": "LT-0017",
+    "at": "2026-02-20",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 120,
+    "tag": "LT-0017",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 121,
+    "tag": "LT-0017",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 122,
+    "tag": "LT-0017",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 123,
+    "tag": "LT-0017",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 124,
+    "tag": "LT-0017",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 125,
+    "tag": "LT-0018",
+    "at": "2026-02-21",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 126,
+    "tag": "LT-0018",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 127,
+    "tag": "LT-0018",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 128,
+    "tag": "LT-0018",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 129,
+    "tag": "LT-0018",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 130,
+    "tag": "LT-0018",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "IMAGED",
+    "to_state": "TESTED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 131,
+    "tag": "LT-0019",
+    "at": "2026-02-23",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 132,
+    "tag": "LT-0019",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 133,
+    "tag": "LT-0019",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 134,
+    "tag": "LT-0019",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 135,
+    "tag": "LT-0019",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 136,
+    "tag": "LT-0020",
+    "at": "2026-02-24",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 137,
+    "tag": "LT-0020",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 138,
+    "tag": "LT-0020",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 139,
+    "tag": "LT-0020",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 140,
+    "tag": "LT-0020",
+    "at": "2026-02-28",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 141,
+    "tag": "LT-0021",
+    "at": "2026-02-18",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 142,
+    "tag": "LT-0021",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 143,
+    "tag": "LT-0021",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 144,
+    "tag": "LT-0021",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 145,
+    "tag": "LT-0021",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 146,
+    "tag": "LT-0022",
+    "at": "2026-02-19",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 147,
+    "tag": "LT-0022",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 148,
+    "tag": "LT-0022",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 149,
+    "tag": "LT-0022",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 150,
+    "tag": "LT-0022",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 151,
+    "tag": "LT-0023",
+    "at": "2026-02-20",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 152,
+    "tag": "LT-0023",
+    "at": "2026-02-21",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 153,
+    "tag": "LT-0023",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 154,
+    "tag": "LT-0023",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 155,
+    "tag": "LT-0023",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "WIPED",
+    "to_state": "IMAGED",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 156,
+    "tag": "LT-0024",
+    "at": "2026-02-22",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 157,
+    "tag": "LT-0024",
+    "at": "2026-02-23",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 158,
+    "tag": "LT-0024",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 159,
+    "tag": "LT-0024",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 160,
+    "tag": "LT-0025",
+    "at": "2026-02-23",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 161,
+    "tag": "LT-0025",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 162,
+    "tag": "LT-0025",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 163,
+    "tag": "LT-0025",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 164,
+    "tag": "LT-0026",
+    "at": "2026-02-24",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 165,
+    "tag": "LT-0026",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 166,
+    "tag": "LT-0026",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 167,
+    "tag": "LT-0026",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-02",
+    "note": "drive removed"
+   },
+   {
+    "id": 168,
+    "tag": "LT-0027",
+    "at": "2026-02-25",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 169,
+    "tag": "LT-0027",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 170,
+    "tag": "LT-0027",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 171,
+    "tag": "LT-0027",
+    "at": "2026-02-28",
+    "action": "move",
+    "from_state": "WIPE_PENDING",
+    "to_state": "WIPED",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 172,
+    "tag": "LT-0028",
+    "at": "2026-02-23",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 173,
+    "tag": "LT-0028",
+    "at": "2026-02-24",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 174,
+    "tag": "LT-0028",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 175,
+    "tag": "LT-0029",
+    "at": "2026-02-24",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 176,
+    "tag": "LT-0029",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 177,
+    "tag": "LT-0029",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 178,
+    "tag": "LT-0030",
+    "at": "2026-02-25",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 179,
+    "tag": "LT-0030",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 180,
+    "tag": "LT-0030",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 181,
+    "tag": "LT-0031",
+    "at": "2026-02-26",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 182,
+    "tag": "LT-0031",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 183,
+    "tag": "LT-0031",
+    "at": "2026-02-28",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 184,
+    "tag": "LT-0032",
+    "at": "2026-02-18",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 185,
+    "tag": "LT-0032",
+    "at": "2026-02-19",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 186,
+    "tag": "LT-0032",
+    "at": "2026-02-20",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-03",
+    "note": ""
+   },
+   {
+    "id": 187,
+    "tag": "LT-0033",
+    "at": "2026-02-26",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 188,
+    "tag": "LT-0033",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-04",
+    "note": ""
+   },
+   {
+    "id": 189,
+    "tag": "LT-0034",
+    "at": "2026-02-27",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 190,
+    "tag": "LT-0034",
+    "at": "2026-02-28",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 191,
+    "tag": "LT-0035",
+    "at": "2026-02-21",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 192,
+    "tag": "LT-0035",
+    "at": "2026-02-22",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 193,
+    "tag": "LT-0036",
+    "at": "2026-01-14",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 194,
+    "tag": "LT-0036",
+    "at": "2026-01-15",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-02",
+    "note": ""
+   },
+   {
+    "id": 195,
+    "tag": "LT-0037",
+    "at": "2026-02-24",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 196,
+    "tag": "LT-0038",
+    "at": "2026-02-25",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 197,
+    "tag": "LT-0039",
+    "at": "2026-02-24",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 198,
+    "tag": "LT-0039",
+    "at": "2026-02-25",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 199,
+    "tag": "LT-0039",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "RECYCLE",
+    "operator": "V-05",
+    "note": ""
+   },
+   {
+    "id": 200,
+    "tag": "LT-0040",
+    "at": "2026-02-25",
+    "action": "intake",
+    "from_state": null,
+    "to_state": "INTAKE",
+    "operator": "",
+    "note": ""
+   },
+   {
+    "id": 201,
+    "tag": "LT-0040",
+    "at": "2026-02-26",
+    "action": "move",
+    "from_state": "INTAKE",
+    "to_state": "TRIAGE",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 202,
+    "tag": "LT-0040",
+    "at": "2026-02-27",
+    "action": "move",
+    "from_state": "TRIAGE",
+    "to_state": "WIPE_PENDING",
+    "operator": "V-01",
+    "note": ""
+   },
+   {
+    "id": 203,
+    "tag": "LT-0012",
+    "at": "2026-03-01",
+    "action": "hold-off",
+    "from_state": "READY",
+    "to_state": "READY",
+    "operator": "",
+    "note": ""
+   }
+  ],
+  "wipe": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-02-17",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-02",
+    "verifier": "V-08",
+    "report_name": "report-LT-0001.txt",
+    "report_sha256": "f6a8edcecfba04576b638a83ddf150bea1d5ae0f06d8dc0872e331b6dbf23413",
+    "tool_note": ""
+   },
+   {
+    "id": 2,
+    "tag": "LT-0002",
+    "at": "2026-02-18",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-03",
+    "verifier": "V-09",
+    "report_name": "report-LT-0002.txt",
+    "report_sha256": "9049ed6658a824d9d83cca32db44da8ccd9288c8779eebc9fd2a5ab3b9ad0260",
+    "tool_note": ""
+   },
+   {
+    "id": 3,
+    "tag": "LT-0003",
+    "at": "2026-02-19",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-04",
+    "verifier": "V-10",
+    "report_name": "report-LT-0003.txt",
+    "report_sha256": "ebba2f220f3bcfa0104be177a2b904f94cc92494cde76e05d0a5f3ea56330cee",
+    "tool_note": ""
+   },
+   {
+    "id": 4,
+    "tag": "LT-0004",
+    "at": "2026-02-20",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-05",
+    "verifier": "V-06",
+    "report_name": "report-LT-0004.txt",
+    "report_sha256": "f8590997f4603a427c131e1c78d29a2c47ca3a61da4eca5a0bd3172f71169b27",
+    "tool_note": ""
+   },
+   {
+    "id": 5,
+    "tag": "LT-0005",
+    "at": "2026-02-21",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-01",
+    "verifier": "V-07",
+    "report_name": "report-LT-0005.txt",
+    "report_sha256": "28b94c1d5210637c78c22f50fad52caff3d7c0e091119304ebc41826ad8b27df",
+    "tool_note": ""
+   },
+   {
+    "id": 6,
+    "tag": "LT-0006",
+    "at": "2026-02-22",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-02",
+    "verifier": "V-08",
+    "report_name": "report-LT-0006.txt",
+    "report_sha256": "988d8bc89d0c5627aadfb29fd44ba518a712a3e5e5d89fcec1945025147da268",
+    "tool_note": ""
+   },
+   {
+    "id": 7,
+    "tag": "LT-0007",
+    "at": "2026-02-23",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-03",
+    "verifier": "V-09",
+    "report_name": "report-LT-0007.txt",
+    "report_sha256": "a44822fdfbd83c6a2e8d4801a3a071a89ffa8a7fd2995959cfad364d55268840",
+    "tool_note": ""
+   },
+   {
+    "id": 8,
+    "tag": "LT-0008",
+    "at": "2026-02-16",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-04",
+    "verifier": "V-10",
+    "report_name": "report-LT-0008.txt",
+    "report_sha256": "898f69f68a2bccba9a6f420b6e69c2b2673c48732ca411645e6103bbcb8b1e32",
+    "tool_note": ""
+   },
+   {
+    "id": 9,
+    "tag": "LT-0009",
+    "at": "2026-02-21",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-05",
+    "verifier": "V-06",
+    "report_name": "report-LT-0009.txt",
+    "report_sha256": "957b9dca27e6738faa714db17dd75b5627d95f2183dc7f0e267dd43970174b2d",
+    "tool_note": ""
+   },
+   {
+    "id": 10,
+    "tag": "LT-0010",
+    "at": "2026-02-22",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-01",
+    "verifier": "V-07",
+    "report_name": "report-LT-0010.txt",
+    "report_sha256": "052104059b873b9e76f48212c168a991a1bc51c87c549359b5fc99de26936667",
+    "tool_note": ""
+   },
+   {
+    "id": 11,
+    "tag": "LT-0011",
+    "at": "2026-02-23",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-02",
+    "verifier": "V-08",
+    "report_name": "report-LT-0011.txt",
+    "report_sha256": "32013e9ba4b849252e00ed2a8f6f931fc7443170bb06f5d052746d9b6b94d47e",
+    "tool_note": ""
+   },
+   {
+    "id": 12,
+    "tag": "LT-0012",
+    "at": "2026-02-24",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-03",
+    "verifier": "V-09",
+    "report_name": "report-LT-0012.txt",
+    "report_sha256": "afe09e3261faa371396bd8f3024f1d859ffe1feb67d6b3609019f310babf2ec5",
+    "tool_note": ""
+   },
+   {
+    "id": 13,
+    "tag": "LT-0014",
+    "at": "2026-02-19",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-05",
+    "verifier": "V-06",
+    "report_name": "report-LT-0014.txt",
+    "report_sha256": "37307d990301ef1c02ab242b91f87e76276cf1abb7131d6d2fdf5da11e75ae7e",
+    "tool_note": ""
+   },
+   {
+    "id": 14,
+    "tag": "LT-0015",
+    "at": "2026-02-21",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-01",
+    "verifier": "V-07",
+    "report_name": "report-LT-0015.txt",
+    "report_sha256": "f355bab56225dff379477558375cf28f22f2cdb36ba7edfa8ce70020344c397c",
+    "tool_note": ""
+   },
+   {
+    "id": 15,
+    "tag": "LT-0016",
+    "at": "2026-02-22",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-02",
+    "verifier": "V-08",
+    "report_name": "report-LT-0016.txt",
+    "report_sha256": "24c1377e7068f9596812b34e91dec0fc6dc179c4d93d56b0cc9565c985a94209",
+    "tool_note": ""
+   },
+   {
+    "id": 16,
+    "tag": "LT-0017",
+    "at": "2026-02-23",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-03",
+    "verifier": "V-09",
+    "report_name": "report-LT-0017.txt",
+    "report_sha256": "798196c8963d72d06170d499e71b85fb5f0bc82e1ea549d54d159ba04cc462d3",
+    "tool_note": ""
+   },
+   {
+    "id": 17,
+    "tag": "LT-0018",
+    "at": "2026-02-24",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-04",
+    "verifier": "V-10",
+    "report_name": "report-LT-0018.txt",
+    "report_sha256": "85786892156b6ff05d2991957d0333b11a1d01a5c7ce3ca82b0e1eda45150d31",
+    "tool_note": ""
+   },
+   {
+    "id": 18,
+    "tag": "LT-0019",
+    "at": "2026-02-26",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-05",
+    "verifier": "V-06",
+    "report_name": "report-LT-0019.txt",
+    "report_sha256": "2b241b36588be6cbac911ec10a94488c52280daef1298f0335301f4fc989fa6a",
+    "tool_note": ""
+   },
+   {
+    "id": 19,
+    "tag": "LT-0020",
+    "at": "2026-02-27",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-01",
+    "verifier": "V-07",
+    "report_name": "report-LT-0020.txt",
+    "report_sha256": "d37b4cfe2a9fe569e5b593e3fb9c5cba5509234a1bad648c80676e2650b95d29",
+    "tool_note": ""
+   },
+   {
+    "id": 20,
+    "tag": "LT-0023",
+    "at": "2026-02-26",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-04",
+    "verifier": "V-10",
+    "report_name": "report-LT-0023.txt",
+    "report_sha256": "7e0bdc4d7b49f90a2901cecae084b8d010013a4cfd2227161c38edf2ea4846df",
+    "tool_note": ""
+   },
+   {
+    "id": 21,
+    "tag": "LT-0024",
+    "at": "2026-02-25",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-05",
+    "verifier": "V-06",
+    "report_name": "report-LT-0024.txt",
+    "report_sha256": "9c5803d9b7538e407de33de659804a34110388344904e42f0b04920de337685c",
+    "tool_note": ""
+   },
+   {
+    "id": 22,
+    "tag": "LT-0025",
+    "at": "2026-02-26",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-01",
+    "verifier": "V-07",
+    "report_name": "report-LT-0025.txt",
+    "report_sha256": "88a623a6b28cea9107e5143865a18fb81bef7db0eccca91ef5bdc7ec5158b0cf",
+    "tool_note": ""
+   },
+   {
+    "id": 23,
+    "tag": "LT-0027",
+    "at": "2026-02-28",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "pass",
+    "operator": "V-03",
+    "verifier": "V-09",
+    "report_name": "report-LT-0027.txt",
+    "report_sha256": "42f9d15279f88d739510e2b67c3d0d7b1dcaacdfdba9851c209f960d8fdc3e05",
+    "tool_note": ""
+   },
+   {
+    "id": 24,
+    "tag": "LT-0040",
+    "at": "2026-02-25",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "fail",
+    "operator": "V-01",
+    "verifier": "V-07",
+    "report_name": "",
+    "report_sha256": "",
+    "tool_note": "tool reported fail"
+   },
+   {
+    "id": 25,
+    "tag": "LT-0040",
+    "at": "2026-02-26",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "fail",
+    "operator": "V-01",
+    "verifier": "V-07",
+    "report_name": "",
+    "report_sha256": "",
+    "tool_note": "tool reported fail"
+   },
+   {
+    "id": 26,
+    "tag": "LT-0040",
+    "at": "2026-02-27",
+    "tool": "ExampleWipeTool",
+    "version": "1.2",
+    "method": "overwrite",
+    "result": "fail",
+    "operator": "V-01",
+    "verifier": "V-07",
+    "report_name": "",
+    "report_sha256": "",
+    "tool_note": "tool reported fail"
+   }
+  ],
+  "image": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-02-18",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-02"
+   },
+   {
+    "id": 2,
+    "tag": "LT-0002",
+    "at": "2026-02-19",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-03"
+   },
+   {
+    "id": 3,
+    "tag": "LT-0003",
+    "at": "2026-02-20",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-04"
+   },
+   {
+    "id": 4,
+    "tag": "LT-0004",
+    "at": "2026-02-21",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-05"
+   },
+   {
+    "id": 5,
+    "tag": "LT-0005",
+    "at": "2026-02-22",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-01"
+   },
+   {
+    "id": 6,
+    "tag": "LT-0006",
+    "at": "2026-02-23",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-02"
+   },
+   {
+    "id": 7,
+    "tag": "LT-0007",
+    "at": "2026-02-24",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-03"
+   },
+   {
+    "id": 8,
+    "tag": "LT-0008",
+    "at": "2026-02-17",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-04"
+   },
+   {
+    "id": 9,
+    "tag": "LT-0009",
+    "at": "2026-02-22",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-05"
+   },
+   {
+    "id": 10,
+    "tag": "LT-0010",
+    "at": "2026-02-23",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-01"
+   },
+   {
+    "id": 11,
+    "tag": "LT-0011",
+    "at": "2026-02-24",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-02"
+   },
+   {
+    "id": 12,
+    "tag": "LT-0012",
+    "at": "2026-02-25",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-03"
+   },
+   {
+    "id": 13,
+    "tag": "LT-0013",
+    "at": "2026-02-26",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-04"
+   },
+   {
+    "id": 14,
+    "tag": "LT-0014",
+    "at": "2026-02-20",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-05"
+   },
+   {
+    "id": 15,
+    "tag": "LT-0015",
+    "at": "2026-02-22",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-01"
+   },
+   {
+    "id": 16,
+    "tag": "LT-0016",
+    "at": "2026-02-23",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-02"
+   },
+   {
+    "id": 17,
+    "tag": "LT-0017",
+    "at": "2026-02-24",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-03"
+   },
+   {
+    "id": 18,
+    "tag": "LT-0018",
+    "at": "2026-02-25",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-04"
+   },
+   {
+    "id": 19,
+    "tag": "LT-0019",
+    "at": "2026-02-27",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-05"
+   },
+   {
+    "id": 20,
+    "tag": "LT-0020",
+    "at": "2026-02-28",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-01"
+   },
+   {
+    "id": 21,
+    "tag": "LT-0021",
+    "at": "2026-02-22",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-02"
+   },
+   {
+    "id": 22,
+    "tag": "LT-0022",
+    "at": "2026-02-23",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-03"
+   },
+   {
+    "id": 23,
+    "tag": "LT-0023",
+    "at": "2026-02-24",
+    "image": "ExampleImage",
+    "version": "3.1",
+    "operator": "V-04"
+   }
+  ],
+  "test": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-02-19",
+    "result": "pass",
+    "operator": "V-02",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 2,
+    "tag": "LT-0002",
+    "at": "2026-02-20",
+    "result": "pass",
+    "operator": "V-03",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 3,
+    "tag": "LT-0003",
+    "at": "2026-02-21",
+    "result": "pass",
+    "operator": "V-04",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 4,
+    "tag": "LT-0004",
+    "at": "2026-02-22",
+    "result": "pass",
+    "operator": "V-05",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 5,
+    "tag": "LT-0005",
+    "at": "2026-02-23",
+    "result": "pass",
+    "operator": "V-01",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 6,
+    "tag": "LT-0006",
+    "at": "2026-02-24",
+    "result": "pass",
+    "operator": "V-02",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 7,
+    "tag": "LT-0007",
+    "at": "2026-02-25",
+    "result": "pass",
+    "operator": "V-03",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 8,
+    "tag": "LT-0008",
+    "at": "2026-02-18",
+    "result": "pass",
+    "operator": "V-04",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 9,
+    "tag": "LT-0009",
+    "at": "2026-02-23",
+    "result": "pass",
+    "operator": "V-05",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 10,
+    "tag": "LT-0010",
+    "at": "2026-02-24",
+    "result": "pass",
+    "operator": "V-01",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 11,
+    "tag": "LT-0011",
+    "at": "2026-02-25",
+    "result": "pass",
+    "operator": "V-02",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 12,
+    "tag": "LT-0012",
+    "at": "2026-02-26",
+    "result": "pass",
+    "operator": "V-03",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 13,
+    "tag": "LT-0013",
+    "at": "2026-02-27",
+    "result": "pass",
+    "operator": "V-04",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 14,
+    "tag": "LT-0014",
+    "at": "2026-02-21",
+    "result": "pass",
+    "operator": "V-05",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 15,
+    "tag": "LT-0015",
+    "at": "2026-02-23",
+    "result": "pass",
+    "operator": "V-01",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 16,
+    "tag": "LT-0016",
+    "at": "2026-02-24",
+    "result": "pass",
+    "operator": "V-02",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 17,
+    "tag": "LT-0017",
+    "at": "2026-02-25",
+    "result": "pass",
+    "operator": "V-03",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   },
+   {
+    "id": 18,
+    "tag": "LT-0018",
+    "at": "2026-02-26",
+    "result": "pass",
+    "operator": "V-04",
+    "items_json": "{\"battery\": \"ok\", \"keyboard\": \"ok\"}"
+   }
+  ],
+  "handout": [
+   {
+    "id": 1,
+    "tag": "LT-0001",
+    "at": "2026-02-21",
+    "recipient_ref": "R-0001",
+    "operator": "V-02"
+   },
+   {
+    "id": 2,
+    "tag": "LT-0002",
+    "at": "2026-02-22",
+    "recipient_ref": "R-0002",
+    "operator": "V-03"
+   },
+   {
+    "id": 3,
+    "tag": "LT-0003",
+    "at": "2026-02-23",
+    "recipient_ref": "R-0003",
+    "operator": "V-04"
+   },
+   {
+    "id": 4,
+    "tag": "LT-0004",
+    "at": "2026-02-24",
+    "recipient_ref": "R-0004",
+    "operator": "V-05"
+   },
+   {
+    "id": 5,
+    "tag": "LT-0005",
+    "at": "2026-02-25",
+    "recipient_ref": "R-0005",
+    "operator": "V-01"
+   },
+   {
+    "id": 6,
+    "tag": "LT-0006",
+    "at": "2026-02-26",
+    "recipient_ref": "R-0006",
+    "operator": "V-02"
+   },
+   {
+    "id": 7,
+    "tag": "LT-0007",
+    "at": "2026-02-27",
+    "recipient_ref": "R-0007",
+    "operator": "V-03"
+   },
+   {
+    "id": 8,
+    "tag": "LT-0008",
+    "at": "2026-02-20",
+    "recipient_ref": "R-0008",
+    "operator": "V-04"
+   }
+  ]
+ }
+}
