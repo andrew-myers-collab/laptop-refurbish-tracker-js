@@ -2,6 +2,8 @@
 
 # laptop-refurbish-tracker-js
 
+[![ci](https://github.com/andrew-myers-collab/laptop-refurbish-tracker-js/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/laptop-refurbish-tracker-js/actions/workflows/ci.yml)
+
 Charities that refurbish donated laptops need to show, for each machine, that the old data was removed before it went to a new user. Too often the proof is a note on a sticky label. This tool tracks each laptop from intake to hand-out in a local SQLite database. It blocks the next step until the wipe, which an external tool performed, is recorded with who did it and who checked it. This is a JavaScript port of `laptop-refurbish-tracker` (Python) with the same rules, rule IDs, messages, and exit codes. Node 22.13 or later, no npm dependency.
 
 ## Quick start
